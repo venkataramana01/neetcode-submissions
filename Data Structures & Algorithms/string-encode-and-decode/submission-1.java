@@ -1,0 +1,28 @@
+class Solution {
+
+    public String encode(List<String> strs) {
+        StringBuilder str=new StringBuilder();
+        for(String st:strs){
+            str.append(st.length());
+            str.append("#");
+            str.append(st);
+        }
+        return str.toString();
+    }
+
+    public List<String> decode(String str) {
+        List<String> result=new ArrayList<>();
+        int i=0;
+        while(i<str.length()){
+            int j=i;
+            while(str.charAt(j)!='#'){
+                j++;
+            }
+            int length=Integer.parseInt(str.substring(i,j));
+            String st=str.substring(j+1,j+1+length);
+            result.add(st);
+            i=j+1+length;
+        }
+        return result;
+    }
+}
